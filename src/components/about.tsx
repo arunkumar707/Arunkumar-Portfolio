@@ -40,10 +40,10 @@ export default function About() {
             </h2>
             <div className="reveal reveal-d1 gold-bar mb-6" />
             <p className="reveal reveal-d2 text-sm leading-[1.8] mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Full Stack Developer with hands-on experience in enterprise software development and full-stack application development using <strong>React, TypeScript, NestJS, MySQL, and REST APIs</strong>. Experienced in developing modular backend services, scalable application workflows, asynchronous processing, database-driven applications, and responsive user interfaces.
+              Full Stack Developer experienced in building web applications using <strong>ReactJS, TypeScript, NestJS, Node.js, and MySQL</strong>. Hands-on experience developing REST APIs, backend services, database operations, and application workflows, along with <strong>reusable React components</strong>, authentication, and <strong>role-based access control (RBAC)</strong>.
             </p>
             <p className="reveal reveal-d3 text-sm leading-[1.8] mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Strong understanding of software architecture, API development, debugging, system-level workflows, authentication, containerized development, and Git-based development practices. Experienced in designing loosely coupled application components with a strong focus on scalability, reliability, maintainability, and clean code.
+              Experienced with <strong>Redis background jobs (Bull Queues)</strong> and <strong>MinIO file storage</strong>, with a strong focus on database design, API integration, testing with <strong>Postman</strong>, debugging, improving application performance, and Git-based workflows.
             </p>
             <p className="reveal reveal-d3 text-sm leading-[1.8] mb-6" style={{ color: 'var(--text-secondary)' }}>
               When I{"'"}m not shipping features, I{"'"}m constantly experimenting with new tools, exploring modern system design, and building side projects to sharpen my skills.

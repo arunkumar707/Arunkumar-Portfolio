@@ -3,7 +3,7 @@
     "id": 1,
     "title": "Layout Master — GIS Urban Planning & Auction Platform",
     "description": "Enterprise GIS land layout and civic site management system enabling urban planning authorities to map geographic parcels, manage site master data, govern auction eligibility, and configure role-based civic workflows.",
-    "techStack": ["React 19", "TypeScript", "TanStack Table", "TanStack Query", "Leaflet", "NestJS", "MySQL", "AWS S3"],
+    "techStack": ["React 19", "TypeScript", "TanStack Table", "TanStack Query", "Zod", "Leaflet", "NestJS", "TypeORM", "Swagger", "JWT", "MySQL", "AWS S3"],
     "githubUrl": null,
     "liveUrl": null,
     "featured": true,
@@ -12,27 +12,27 @@
     "bullets": [
       "Database & Master Entities: Designed 5 core master tables in MySQL using TypeORM (Person, Post, Role, Permission, Menu) with unique constraints and soft-delete audit fields.",
       "Relational Mappings Architecture: Architected 4 relational mapping tables (Post-to-Person with tenure dates, Role-to-Post, Menu-to-Role, Permission-to-Role) governing structural access.",
-      "Multi-Layered NestJS Backend: Built modular RESTful APIs utilizing Controllers, DTOs with class-validator, Services for business logic, and TypeORM Custom Repositories protected by JWT guards.",
+      "Multi-Layered NestJS Backend: Built modular RESTful APIs (Controllers, DTOs with class-validator, Services, TypeORM Custom Repositories) with Swagger docs, database transactions where required, and JWT guards.",
       "Dynamic Authorization & RBAC: Implemented a runtime RBAC engine evaluating user Post and Role to dynamically resolve allowed navigation menus and granular CRUD permissions.",
-      "Reactive Frontend & State Sync: Developed high-density data grid interfaces using React 19, TypeScript, TanStack Table v8, and TanStack Query v5 with automated cache invalidation."
+      "Reactive Frontend & State Sync: Developed admin screens and data grids using React 19, TypeScript, TanStack Table v8, TanStack Query v5, and Zod with automated cache invalidation to avoid unnecessary requests."
     ]
   },
   {
     "id": 2,
     "title": "KEONICS — Karnataka State Electronics Development Corporation ERP",
     "description": "State government enterprise ERP engineered for KEONICS (Karnataka State Electronics Development Corporation) governing IT park facilities, tenant space allotments, role-based approval workflows, and expenditure audits.",
-    "techStack": ["React", "TypeScript", "Ant Design", "Redux Toolkit", "NestJS", "MySQL", "Google Maps", "AWS S3"],
+    "techStack": ["React", "TypeScript", "Ant Design", "Redux Toolkit", "NestJS", "TypeORM", "MySQL", "Google Maps", "AWS S3"],
     "githubUrl": null,
     "liveUrl": null,
     "featured": true,
     "type": "intern",
     "badge": "State Government ERP",
     "bullets": [
-      "Workflow JSON Schema & Process Graph: Designed structured JSON process graphs (processmaster.json) capturing taskId, process_id, task_type (STARTTASK, NORMAL, DECISION, ENDTASK), and branching decision_flows (Approve, Clarification, Reject) to govern application lifecycles.",
-      "Database Schema & Instance Tracking: Architected TypeORM entities and custom repositories (process_instance, task_instance, task_history) in MySQL to track active workflow pointers, task assignments, and lifecycle states.",
-      "Role-Based State Machine & Task Mapping: Implemented a backend state transition engine using a TaskToRole lookup dictionary to dynamically map each workflow task to authorized roles (Estate Officer, Zone Commissioner, Commissioner).",
-      "Validation & Action Payloads: Engineered RESTful action endpoints (POST /send-for-approval, PUT /close-task/:id) using NestJS DTOs and class-validator, where officers submit decisions, mandatory audit comments, and verification data.",
-      "Traceable Audit History: Logged every transition into a history table containing previous state, new state, acting actor ID (Actor A or Actor B), remarks, and timestamps for compliance auditing."
+      "Workflow JSON Configuration: Worked with JSON workflow configurations (processmaster.json) to define application stages, task types (STARTTASK, NORMAL, DECISION, ENDTASK), and decision actions (Approve, Clarification, Reject).",
+      "Database Schema & Instance Tracking: Created TypeORM entities and MySQL tables (process_instance, task_instance, task_history) to store workflow instances, assigned tasks, and task history.",
+      "Role-Based Task Assignment: Developed backend logic using a TaskToRole mapping to identify the next task and assign it to the appropriate officer (Estate Officer, Zone Commissioner, Commissioner) based on their role.",
+      "Approval & Decision APIs: Created NestJS REST APIs (POST /send-for-approval, PUT /close-task/:id) with DTO validation (class-validator) for sending applications for approval and processing officer decisions with required comments.",
+      "Traceable Task History: Maintained task history with previous status, updated status, acting officer details, remarks, and timestamps for auditing."
     ]
   },
   {
@@ -108,6 +108,24 @@
   },
   {
     "id": 7,
+    "title": "BDA — Stray Site Application Portal",
+    "description": "Government site application and payment portal featuring secure SBIePay gateway integration, webhook double verification, automated payment status pipelines, and admin reconciliation with audit logging.",
+    "techStack": ["NestJS", "TypeScript", "SBIePay", "AES Encryption", "SHA-256", "JWT", "MySQL", "REST APIs"],
+    "githubUrl": null,
+    "liveUrl": null,
+    "featured": false,
+    "type": "intern",
+    "badge": "Karnataka Civic Portal",
+    "bullets": [
+      "SBIePay Gateway Integration & Security: Integrated SBIePay with the NestJS backend using AES encryption and SHA-256 checksum verification, JWT-based access control, and server-side amount validation against application records to prevent frontend tampering.",
+      "Webhooks & Double Verification: Built APIs to handle SBIePay webhook notifications, verify transaction status through Double Verification, and check UTR details, safely rechecking pending payments and updating history even across repeated gateway notifications.",
+      "Unified Payment Status Pipeline: Implemented a shared StatusPipeline check to ensure both application and payment records meet required conditions before an application can be submitted.",
+      "Admin Sync-Payment & Reconciliation: Developed the admin sync-payment feature to verify pending SBIePay transactions after the application closing date with a 24-hour grace period, supporting batch payment verification across application and payment records.",
+      "Rejection & Audit Logging: Handled automated rejection of unpaid or mismatched Draft/SUBMITTED applications and recorded all state changes in application audit logs."
+    ]
+  },
+  {
+    "id": 8,
     "title": "Voice Excel Assistant — Next.js 15 Web App",
     "description": "Interactive voice-driven spreadsheet web application powered by Next.js 15 App Router and OpenAI Whisper, providing hands-free cell data entry with column-aware smart formatting and auto-saving.",
     "techStack": ["Next.js 15", "React 19", "TypeScript", "OpenAI Whisper", "Tailwind CSS", "Axios"],
@@ -123,7 +141,7 @@
     ]
   },
   {
-    "id": 8,
+    "id": 9,
     "title": "Voice Excel Assistant — NestJS Backend API",
     "description": "High-performance NestJS 10 REST API powering the Voice Excel spreadsheet engine, featuring JWT authentication, automated MySQL persistence, ExcelJS file streaming, and auto-seeding.",
     "techStack": ["NestJS 10", "TypeScript", "MySQL", "TypeORM", "Passport JWT", "ExcelJS", "bcrypt"],
@@ -139,7 +157,7 @@
     ]
   },
   {
-    "id": 9,
+    "id": 10,
     "title": "Smart Healthcare System — AI Symptom Analysis & Scheduling",
     "description": "Comprehensive full-stack telemedicine platform designed for intelligent symptom analysis, specialist doctor appointment scheduling, and role-based clinic administration.",
     "techStack": ["React", "TypeScript", "NestJS", "MySQL", "TypeORM", "Tailwind CSS", "JWT"],
@@ -155,7 +173,7 @@
     ]
   },
   {
-    "id": 10,
+    "id": 11,
     "title": "Modern Developer Portfolio — Personal Showcase",
     "description": "High-performance developer portfolio built with Vite, React 19, Tailwind CSS, and custom design tokens, featuring interactive offer letter document modal, contact system, and responsive animations.",
     "techStack": ["React 19", "Vite", "Tailwind CSS", "TypeScript", "Lucide Icons"],
@@ -171,7 +189,7 @@
     ]
   },
   {
-    "id": 11,
+    "id": 12,
     "title": "Interactive School & Academy Dashboard",
     "description": "Modern educational administrative dashboard developed during initial intern training at Inventech, featuring student enrollment management, class scheduling, and academic performance tracking.",
     "techStack": ["React 18", "Vite", "Tailwind CSS", "Recharts", "React Big Calendar", "Zod"],
@@ -187,7 +205,7 @@
     ]
   },
   {
-    "id": 12,
+    "id": 13,
     "title": "Online Multi-Vehicle Rental System",
     "description": "End-to-end vehicle rental booking portal supporting cars, bikes, and commercial trucks with real-time fleet availability, rental calculator, and admin verification.",
     "techStack": ["PHP", "MySQL", "JavaScript", "Bootstrap", "Payment Gateway", "HTML5/CSS3"],
@@ -203,7 +221,7 @@
     ]
   },
   {
-    "id": 13,
+    "id": 14,
     "title": "Pharmacy Management System — ERP & Inventory",
     "description": "Desktop inventory, prescription, and billing software engineered for pharmacies to manage drug stock levels, automated invoice printing, and supplier transaction histories.",
     "techStack": ["Java", "Swing", "MySQL", "JDBC", "NetBeans", "Desktop UI"],

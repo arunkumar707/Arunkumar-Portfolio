@@ -11,7 +11,7 @@ const SOCIALS: SocialLinkItem[] = [
 ]
 
 const STATS: StatItem[] = [
-  { num: '6', label: 'Real-time Enterprise Apps' },
+  { num: '7', label: 'Real-time Enterprise Apps' },
   { num: '8', label: 'Self-Built & Deployed' },
 ]
 

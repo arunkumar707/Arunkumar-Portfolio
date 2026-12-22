@@ -1,18 +1,18 @@
 [
   {
     "id": 1,
-    "title": "Full Stack Developer Intern",
+    "title": "Junior Developer",
     "company": "Inventech Info Solutions Pvt. Ltd.",
-    "location": "Bangalore",
+    "location": "Bengaluru",
     "startDate": "Dec 2025",
     "endDate": "Present",
     "current": true,
     "description": [
       "Developed full-stack web applications using React, TypeScript, NestJS, REST APIs, and MySQL.",
       "Designed modular backend services and implemented RESTful APIs for application workflows and frontend integration.",
-      "Worked on database design, API integration, authentication, validation, debugging, and application performance improvements.",
+      "Worked on database tables, API integration, user authentication, role-based permissions, validation, and application performance improvements.",
       "Developed reusable React components and responsive user interfaces while maintaining structured frontend-backend communication.",
-      "Applied Git-based development workflows, API testing, debugging, and clean coding practices throughout application development."
+      "Fixed bugs, tested APIs using Postman, and followed Git-based workflows and clean coding practices to improve existing features."
     ],
     "offerLetterUrl": "/letter1.jpeg"
   },
